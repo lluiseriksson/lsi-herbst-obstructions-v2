@@ -1,0 +1,521 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.0in,right=0.95in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\leanid}[1]{{\footnotesize\nolinkurl{#1}}}
+\Urlmuskip=0mu plus 1mu
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\-}
+\makeatother
+\emergencystretch=3em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{counterexample}[theorem]{Counterexample}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Dir}{\mathcal{E}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{\textbf{Entropy Tensorization, Herbst Sub-Gaussian Concentration, and Sharp Compact-Rotor and Double-Well Obstructions to Uniform Log-Sobolev Inequalities}}
+
+\author{Lluis Eriksson\\
+Independent Researcher, \"Ostersund, Sweden\\
+\texttt{editor@airr.science}}
+
+\date{December 15, 2026 \\ \small Version 2 --- Record \texttt{ARR-2026-3TG8KQ8WTF9M4SP7}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, self-contained, formally verified Version~2 reconstruction of Record \texttt{ARR-2026-3TG8KQ8WTF9M4SP7}. All unproved four-dimensional continuum Yang--Mills, volume-uniform lattice logarithmic Sobolev inequality (LSI), cross-scale derivative hypothesis \textup{(H-XSD)}, Dobrushin contraction \textup{(H-DOB)}, and transfer-matrix mass-gap claims from Version~1 are explicitly retracted in Section~\ref{sec:intro} and Table~\ref{tab:retraction}. In their place, we isolate and mechanize from first principles the exact finite-dimensional functional-inequality core underlying product-space LSI composition, Herbst sub-Gaussian concentration, Poincaré-versus-LSI tail separation, and compact-gauge / double-well perturbation obstructions. Every theorem is formally proved in standalone zero-Mathlib Lean~4.36.0 (72 audited headline theorems across five modules, \texttt{-DwarningAsError=true}, 0~\texttt{sorry}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), universally quantified over Archimedean ordered fields carrying a zero-axiom Hermite--Hadamard logarithm--exponential interface (canonically realized by $(\R,\ln,\exp)$ and concretely instantiated on $\Q$ for purely rational theorems), and mirrored 1:1 by an AST-audited zero-float Python/SymPy suite (5/5 suites, 7/7 \texttt{pytest -W error}). Specifically, we prove: (1) exact Donsker--Varadhan variational duality, two-factor entropy tensorization, exact preservation of the optimal product LSI constant $\alpha_{\mathrm{LSI}}(D_1\otimes D_2) = \min(\alpha_1,\alpha_2)$ with inductive $N$-fold volume-independent preservation, and zero-calculus finite-space $\mathrm{LSI} \Rightarrow \mathrm{Poincar\acute{e}}$; (2) the exact algebraic Herbst identity, a zero-calculus discrete edge-Lipschitz exponential energy bound $\Dir_C(e^{\lambda f/2}) \le \frac{\lambda^2 L^2}{8}Z(\lambda)$, sharp discrete ($e^{-\alpha r^2/L^2}$) and continuum ($e^{-\alpha r^2/(2L^2)}$) Chernoff tails with explicit factor-of-2 convention reconciliation, and the Poincaré-only Bobkov--Ledoux $m$-step MGF recurrence; (3) a finite geometric birth--death family ($q = r^2$, concretely $q=1/4$ over $\Q$) proving uniform-in-$N$ Poincaré gap $\lambda_{\mathrm{gap}}(\mu_N) \ge \frac{(1-r)^2}{1+r^2}$ ($\ge 1/5$) alongside exact exponential tails $\ge (1-q)q^k$, unconditional refutation of uniform sub-Gaussian concentration, and $O(1/N)$ LSI collapse, paired with exact rational attainment of the Diaconis--Saloff-Coste asymmetric Bernoulli constant $\alpha_{\mathrm{DSC}}(p) = \frac{2(1-2p)}{\ln((1-p)/p)}$ satisfying $4p(1-p) \le \alpha_{\mathrm{DSC}}(p) \le 1 = \lambda_{\mathrm{gap}}(p)$ and dyadic $\Theta(1/m)$ collapse; and (4) antipodal concavity of the periodic Wilson potential $V(\theta) = -\beta\cos\theta$, exact $\mathrm{SU}(N_c)$ Bakry--\'Emery breakdown thresholds $\beta > N_c/(4k)$ ($\beta > 1/12$ for $\mathrm{SU}(2)$ and $\beta > 1/8$ for $\mathrm{SU}(3)$ in $d=4$), variational Holley--Stroock bounds $e^{-\osc V}$ and $e^{-2\osc V}$ with exact $Z_V$ cancellation, and exact exponential sharpness witnesses on the symmetric double well ($\alpha_{\mathrm{LSI}} \le \frac{1}{2}e^{-B}$) and $\Z_2$ two-spin Ising barrier ($\alpha_{\mathrm{LSI}} \le e^{-2\beta}$). All code and artifacts are archived in public MIT repository \nolinkurl{lluiseriksson/lsi-herbst-obstructions-v2} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\section{Introduction, Retraction Ledger, and Scope Boundary}
+\label{sec:intro}
+
+Logarithmic Sobolev inequalities (LSI), introduced by Gross \cite{Gross1975} and linked to curvature by Bakry and \'Emery \cite{BakryEmery1985} and to lattice spin systems by Holley and Stroock \cite{HolleyStroock1987} and Stroock and Zegarli\'nski \cite{StroockZegarlinski1992}, sit at the center of multiscale concentration and spectral-gap analyses \cite{Ledoux2001,GuionnetZegarlinski2003,BakryGentilLedoux2014}. Version~1 of Record \texttt{ARR-2026-3TG8KQ8WTF9M4SP7} proposed a conditional reduction from Balaban's constructive renormalization group \cite{Balaban1985,Balaban1989b} and orbit-space Ricci curvature to a volume-uniform LSI and transfer-matrix mass gap for four-dimensional $\mathrm{SU}(N_c)$ lattice Yang--Mills theory. Even after its historical scope note, Version~1 remained unmechanized, left two pivotal gauge-theoretic inputs---\textup{(H-XSD)} and \textup{(H-DOB)}---undischarged, suffered from a growing $\beta$-window tension in \textup{(H-DOB)}, and did not formally isolate the elementary functional-inequality mechanics from the open 4D Yang--Mills hypotheses.
+
+Version~2 performs a clean, self-contained mathematical reconstruction and audit. Every unproved four-dimensional Yang--Mills, continuum, volume-uniform lattice LSI, and mass-gap claim from Version~1 is formally retracted in Table~\ref{tab:retraction}. In exchange, we deliver a complete, self-contained, zero-Mathlib Lean~4.36.0 formalization of \textbf{72 audited headline theorems} across five modules, mirrored 1:1 by an AST-audited zero-float Python/SymPy verification suite, covering four structural pillars:
+\begin{enumerate}
+\item \emph{Zero-axiom ordered-field and Hermite--Hadamard log--exp foundation} (Section~\ref{sec:core}, 16 theorems): deriving all standard logarithm/exponential identities, the zero-calculus discrete Herbst secant bound, the quadratic entropy lower bound, and sharp rational brackets $\frac{82}{119} \le \ln 2 \le \frac{101}{144}$ from just the multiplicative law of $\ln$ and the two Hermite--Hadamard integral inequalities for $\ln x = \int_1^x dt/t$ on $[1,\infty)$.
+\item \emph{Exact entropy tensorization, product-space LSI preservation, and general $\mathrm{LSI} \Rightarrow \mathrm{Poincar\acute{e}}$} (Section~\ref{sec:tensor}, 15 theorems): proving Donsker--Varadhan variational duality, two-factor subadditivity, exact preservation $\alpha_{\mathrm{LSI}}(D_1\otimes D_2) = \min(\alpha_1,\alpha_2)$ with inductive $N$-fold volume-independent preservation, and finite-space $\mathrm{LSI} \Rightarrow \mathrm{Poincar\acute{e}}$ without calculus.
+\item \emph{Herbst sub-Gaussian concentration and Poincaré-only separation} (Sections~\ref{sec:herbst}--\ref{sec:separation}, 28 theorems): proving discrete and continuum Herbst bounds (resolving the exact factor-of-2 convention between discrete edge-Lipschitz and continuum gradient norms), the Bobkov--Ledoux $m$-step Poincaré MGF recurrence, a finite geometric birth--death family proving uniform Poincaré gap $\ge \frac{(1-r)^2}{1+r^2}$ ($\ge 1/5$ at $q=1/4$) with exponential tails and $O(1/N)$ LSI collapse, and exact rational attainment and sharp brackets for the asymmetric Bernoulli LSI constant $\alpha_{\mathrm{DSC}}(p)$.
+\item \emph{Compact-rotor curvature failure and Holley--Stroock exponential sharpness} (Section~\ref{sec:rotor}, 13 theorems): proving global Bakry--\'Emery failure on the periodic Wilson rotor and $\mathrm{SU}(N_c)$ lattice links beyond $\beta > N_c/(4k)$, exact variational Holley--Stroock LSI bounds with $Z_V$ cancellation, naive volume-wide collapse, and exact exponential sharpness witnesses on both a 3-state double well and a 4-state ferromagnetic $\Z_2$ two-spin Ising model.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Retraction and Scope Boundary Ledger separating Version~1 claims (retracted or left open) from Version~2 formally mechanized finite-dimensional theorems. All Version~1 family companions are cited exclusively by their canonical AIRR.SCIENCE identifiers \cite{ErikssonARR7709,ErikssonARR2MF2,ErikssonARR1M72,ErikssonARR1KD8,ErikssonARR62ME,ErikssonARR46C3,ErikssonARR4F24}.}
+\label{tab:retraction}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Version~1 item} & \textbf{Version~2 status} & \textbf{Precise scope boundary and replacement} \\
+\midrule
+Theorem~1.1(i)--(ii): 4D $\mathrm{SU}(N_c)$ volume-uniform LSI and transfer-matrix mass gap $\Delta_{\mathrm{phys}} > 0$ & \textbf{Retracted} (unproved / open) & No 4D Yang--Mills, continuum construction, Osterwalder--Schrader reconstruction, or Millennium mass-gap result is claimed here. \\
+Theorem~2.1(e), Prop.~2.3, Assumption~5.4 \textup{(H-XSD)} (cf.\ \cite{ErikssonARR1M72,ErikssonARR1KD8,ErikssonARR62ME}) & \textbf{Retracted} (open RG input) & Uniform-in-$k$ analyticity radii $\hat\alpha_1(\gamma)$ and essential-supremum large-field cross-scale bounds are neither assumed nor proved. \\
+Theorem~3.2 \& Theorem~4.1: orbit-space $\mathrm{RCD}^*(N_c/4,N)$ and terminal Holley--Stroock LSI (cf.\ \cite{ErikssonARR7709,ErikssonARR4F24}) & \textbf{Scoped / audited} & Metric convention $\mathrm{Ric}_{\mathrm{SU}(N_c)} = N_c/4$ (under $-2\tr$) is verified in SymPy Suite~5, while Theorem~\ref{thm:suNc-be} proves global $\mathrm{Ric} + \mathrm{Hess}\,S_W < 0$ for $\beta > N_c/(4k)$ and Theorem~\ref{thm:hs-collapse} proves naive volume-wide Holley--Stroock collapses exponentially in $|\Lambda|$. \\
+Lemmas~5.2, 5.5, 5.7, 5.10, Theorem~6.5 \& \textup{(H-DOB)} (cf.\ \cite{ErikssonARR2MF2,ErikssonARR46C3}) & \textbf{Retracted} (open mixing input) & Volume-uniform conditional fast LSI, Dobrushin--Shlosman clustering, and the $\beta$-windowed \textup{(H-DOB)} route are retracted; Section~\ref{sec:tensor} replaces the entropy core with exact product-space tensorization and LSI preservation. \\
+Four-rotor numerical check (Appendix~B of v1) & \textbf{Replaced} by exact proofs & Replaced by 72 zero-Mathlib Lean~4.36.0 theorems and 5 AST-audited zero-float SymPy suites (7/7 \texttt{pytest -W error}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Strict Non-Overlap with Sibling Reconstructions.}
+This paper is completely disjoint from companion Version~2 audits in the family corpus, including Rothaus/$D^{-1}K$ Doob transfer repairs \cite{ErikssonARR2MF2}, multiscale Poincaré trichotomies, DLR boundary specifications, Balaban--Doob UV circuits, Efron--Stein/$\Z_2$ plaquette models, hypercubic Symanzik expansions, running-coupling coercivity/horizon/fibre-ratio audits, and RG-Cauchy summability. Every theorem proved here belongs strictly to finite-dimensional entropy tensorization, Herbst concentration, Poincaré-versus-LSI separation, and compact-rotor / double-well perturbation obstructions.
+
+\section{Zero-Axiom Ordered-Field and Hermite--Hadamard Log--Exp Core}
+\label{sec:core}
+
+To achieve zero external Lean dependencies while preserving full applicability to the real numbers $\R$, we work over Lean~4.36.0's built-in ordered-field classes (\leanid{Lean.Grind.Field R}, \leanid{Std.LawfulOrderLT R}, \leanid{Std.IsLinearOrder R}, \leanid{Lean.Grind.OrderedRing R}) augmented by a one-field Archimedean class \leanid{ArchField R} (concretely inhabited by core \leanid{Rat} in \leanid{LogExpFieldCore.lean}). All transcendental inequalities are parameterized by a **structure** \leanid{LogExpModel R} (introducing zero global axioms) encoding only:
+\begin{enumerate}
+\item the multiplicative homomorphism $\log(xy) = \log x + \log y$ ($x,y > 0$);
+\item the Hermite--Hadamard midpoint and trapezoid integral bounds for convex $t \mapsto 1/t$ on $[1,x]$ ($x \ge 1$):
+\begin{equation}
+\label{eq:hh-bounds}
+\frac{2(x-1)}{x+1} \;\le\; \log x \;\le\; \frac{x^2 - 1}{2x} \qquad (x \ge 1);
+\end{equation}
+\item positivity $\exp(x) > 0$, additivity $\exp(x+y) = \exp(x)\exp(y)$, and inverse laws $\log(\exp x) = x$, $\exp(\log x) = x$ ($x > 0$).
+\end{enumerate}
+
+\begin{remark}[Real-Line Inhabitation and Non-Vacuity]
+\label{rem:real-model}
+No \leanid{LogExpModel Rat} exists (since $\ln 2 \notin \Q$), so we never instantiate \leanid{LogExpModel} over $\Q$. Instead, every log--exp theorem is quantified universally over an arbitrary Archimedean ordered field $R$ equipped with a \leanid{LogExpModel R}, whose canonical model is $(\R, \ln, \exp)$. Suite~1 of \texttt{src/verify\_zero\_float.py} certifies \eqref{eq:hh-bounds} symbolically on $\R$ via exact differentiation:
+\[
+\frac{d}{dx}\!\left(\ln x - \frac{2(x-1)}{x+1}\right) = \frac{(x-1)^2}{x(x+1)^2} \ge 0,
+\qquad
+\frac{d}{dx}\!\left(\frac{x^2-1}{2x} - \ln x\right) = \frac{(x-1)^2}{2x^2} \ge 0,
+\]
+with both differences vanishing at $x = 1$. Purely rational theorems (such as Theorem~\ref{thm:geom-quarter} and Theorems~\ref{thm:clock}--\ref{thm:suNc-be}) are instantiated directly on core \leanid{Rat} with no \leanid{LogExpModel} hypothesis.
+\end{remark}
+
+From \eqref{eq:hh-bounds} and $\log(xy)=\log x+\log y$ alone, \leanid{LogExpFieldCore.lean} derives all 16 core theorems, including $\log 1 = 0$ (\leanid{log_one}), $\log(x^{-1}) = -\log x$ (\leanid{log_inv}), $\log(x/y) = \log x - \log y$ (\leanid{log_div}), $\log(x^k) = k\log x$ (\leanid{log_fpow}), strict monotonicity (\leanid{log_strictMono}), the global tangent bound $\log x \le x - 1$ for all $x > 0$ (\leanid{log_le_sub_one}), and $1 + x \le \exp(x)$ (\leanid{one_add_le_exp}). Three derived inequalities power the main results of Sections~\ref{sec:tensor}--\ref{sec:rotor}:
+
+\begin{theorem}[Zero-Calculus Herbst Secant, Quadratic Entropy Floor, and Rational $\ln 2$ Brackets]
+\label{thm:core-ineqs}
+In any ordered field $R$ carrying a \leanid{LogExpModel R}:
+\begin{enumerate}
+\item \emph{Discrete Herbst exponential secant} (\leanid{exp_sq_diff_le}): for all $a,b \in R$,
+\begin{equation}
+\label{eq:exp-secant}
+\bigl(e^a - e^b\bigr)^2 \;\le\; \frac{(a - b)^2}{2}\bigl(e^{2a} + e^{2b}\bigr).
+\end{equation}
+\item \emph{Quadratic relative-entropy floor} (\leanid{phi_lower_bound}): for all $-1 < u \le M$ with $M \ge 0$,
+\begin{equation}
+\label{eq:phi-floor}
+(1 + u)\log(1 + u) - u \;\ge\; \frac{u^2}{2 + M}.
+\end{equation}
+\item \emph{Exact rational $\ln 2$ brackets} (\leanid{log_two_lower}, \leanid{log_two_upper}):
+\begin{equation}
+\label{eq:log2-brackets}
+\frac{82}{119} \;\le\; \log 2 \;\le\; \frac{101}{144}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By symmetry assume $b \le a$, and set $x = e^{a-b} \ge 1$, so $a - b = \log x \ge \frac{2(x-1)}{x+1}$ by \eqref{eq:hh-bounds}. Using the polynomial identity $2(x^2+1) - (x+1)^2 = (x-1)^2 \ge 0$, we obtain
+\[
+(x - 1)^2 \;\le\; (x - 1)^2 \cdot \frac{2(x^2 + 1)}{(x + 1)^2} \;=\; \frac{1}{2}\!\left(\frac{2(x-1)}{x+1}\right)^{\!2}(x^2 + 1) \;\le\; \frac{(a - b)^2}{2}(x^2 + 1).
+\]
+Multiplying both sides by $e^{2b} > 0$ yields \eqref{eq:exp-secant}.
+
+(2) For $u \ge 0$, applying the lower bound in \eqref{eq:hh-bounds} to $1+u \ge 1$ gives $(1+u)\log(1+u)-u \ge \frac{2u(1+u)}{2+u} - u = \frac{u^2}{2+u} \ge \frac{u^2}{2+M}$. For $-1 < u < 0$, applying the upper bound in \eqref{eq:hh-bounds} to $x = (1+u)^{-1} > 1$ gives $\log(1+u) = -\log x \ge \frac{u(2+u)}{2(1+u)}$, so $(1+u)\log(1+u)-u \ge \frac{u^2}{2} \ge \frac{u^2}{2+M}$.
+
+(3) Write $2 = \left(\frac{4}{3}\right)^2 \cdot \frac{9}{8}$, so $\log 2 = 2\log\frac{4}{3} + \log\frac{9}{8}$. Evaluating the lower and upper bounds of \eqref{eq:hh-bounds} at $x=\frac{4}{3}$ ($\frac{2}{7}$ and $\frac{7}{24}$) and $x=\frac{9}{8}$ ($\frac{2}{17}$ and $\frac{17}{144}$) gives $2\cdot\frac{2}{7} + \frac{2}{17} = \frac{82}{119}$ and $2\cdot\frac{7}{24} + \frac{17}{144} = \frac{101}{144}$.
+\end{proof}
+
+\section{Exact Entropy Tensorization, Product-Space LSI Composition, and \texorpdfstring{$\mathrm{LSI} \Rightarrow \mathrm{Poincar\acute{e}}$}{LSI implies Poincare}}
+\label{sec:tensor}
+
+Let $\mu = (w_0,\dots,w_{n-1})$ be a strictly positive finite probability measure on $\{0,\dots,n-1\}$ ($\sum_{i<n} w_i = 1$, $w_i > 0$). Defining $\mathrm{entTerm}(x) = x\log x$ for $x > 0$ and $0$ otherwise, the relative entropy of a nonnegative observable $f$ with $\E_\mu[f] > 0$ is
+\[
+\Ent_\mu(f) := \E_\mu[\mathrm{entTerm}(f)] - \E_\mu[f]\log(\E_\mu[f]),
+\]
+and the Kullback--Leibler divergence is $\KL(\nu\|\mu) := \sum_{i<n} \nu_i \log(\nu_i / \mu_i)$.
+
+\begin{theorem}[Gibbs, Homogeneity, and Donsker--Varadhan Variational Identities]
+\label{thm:ent-var}
+For finite strictly positive probability measures $\mu,\nu$ and nonnegative $f$ with $\E_\mu[f] > 0$:
+\begin{enumerate}
+\item $\KL(\nu\|\mu) \ge 0$ (\leanid{klDiv_nonneg}) and $\Ent_\mu(f) \ge 0$ (\leanid{entropy_nonneg}).
+\item $\Ent_\mu(c f) = c\,\Ent_\mu(f)$ for all $c > 0$ (\leanid{entropy_homog}).
+\item \emph{Shift-variational upper bound} (\leanid{entropy_shift_variational}): for every $c > 0$,
+\begin{equation}
+\label{eq:shift-var}
+\Ent_\mu(f) \;\le\; \E_\mu\!\bigl[\mathrm{entTerm}(f) - f\log c - f + c\bigr].
+\end{equation}
+\item \emph{Donsker--Varadhan duality} (\leanid{entropy_variational_lower}, \leanid{entropy_variational_attained}): for every strictly positive test density $g$ with $\E_\mu[g] = 1$, $\E_\mu[f\log g] \le \Ent_\mu(f)$, with exact equality at $g = f/\E_\mu[f]$ when $f > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every claim reduces via $\log(u) \le u - 1$ to pointwise nonnegativity of the Bregman generator $\phi_c(x) = \mathrm{entTerm}(x) - x\log c - x + c \ge 0$ ($x \ge 0, c > 0$). For (4), writing $Z = \E_\mu[f] > 0$, direct expansion gives $\Ent_\mu(f) - \E_\mu[f\log g] = \E_\mu[\phi_{Z g}(f)] \ge 0$, while substituting $g = f/Z$ produces $\Ent_\mu(f)$ identically.
+\end{proof}
+
+\begin{theorem}[Exact Entropy Chain Rule and Tensorization on Finite Products]
+\label{thm:tensor}
+Let $\mu_1$ on $\{0,\dots,m-1\}$ and $\mu_2$ on $\{0,\dots,n-1\}$ be strictly positive probability measures, and let $f : \{0,\dots,m-1\}\times\{0,\dots,n-1\} \to R_{>0}$. Set $F_1(i) = \E_{\mu_2}[f(i,\cdot)]$. Then:
+\begin{enumerate}
+\item \emph{Exact chain rule} (\leanid{entropy_chain_rule_two}):
+\[
+\Ent_{\mu_1\otimes\mu_2}(f) \;=\; \E_{\mu_1}\!\bigl[\Ent_{\mu_2}(f(i,\cdot))\bigr] + \Ent_{\mu_1}(F_1).
+\]
+\item \emph{Marginal subadditivity} (\leanid{entropy_marginal_subadditive}) and \emph{exact tensorization} (\leanid{entropy_tensorization_two}):
+\begin{equation}
+\label{eq:tensor}
+\Ent_{\mu_1\otimes\mu_2}(f) \;\le\; \E_{\mu_1}\!\bigl[\Ent_{\mu_2}(f(i,\cdot))\bigr] + \E_{\mu_2}\!\bigl[\Ent_{\mu_1}(f(\cdot,j))\bigr].
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The chain rule is an exact algebraic telescoping identity adding and subtracting $\E_{\mu_1}[F_1 \log F_1]$. For marginal subadditivity, define $g(i) := F_1(i) / \E_{\mu_1}[F_1] > 0$, so $\E_{\mu_1}[g] = 1$. Applying Theorem~\ref{thm:ent-var}(4) for each fixed $j$ yields $\E_{\mu_1}[f(\cdot,j)\log g] \le \Ent_{\mu_1}(f(\cdot,j))$. Taking $\E_{\mu_2}[\cdot]$ and applying finite Fubini sum interchange (\leanid{fsum_swap}) yields
+\[
+\Ent_{\mu_1}(F_1) \;=\; \E_{\mu_1}[F_1 \log g] \;=\; \E_{\mu_2}\!\bigl[\E_{\mu_1}[f(\cdot,j)\log g]\bigr] \;\le\; \E_{\mu_2}\!\bigl[\Ent_{\mu_1}(f(\cdot,j))\bigr],
+\]
+which combines with the chain rule to give \eqref{eq:tensor}.
+\end{proof}
+
+A finite Dirichlet space $D = (\mu, \Dir)$ consists of a strictly positive probability measure $\mu$ and a nonnegative functional $\Dir$ vanishing on constants. We adopt the standard Gross / Bakry--Gentil--Ledoux convention \cite{Gross1975,BakryGentilLedoux2014} (matching Version~1 Remark~4.2): $D$ satisfies $\mathrm{LSI}(\alpha)$ ($\alpha > 0$) if for all strictly positive $h$,
+\begin{equation}
+\label{eq:lsi-def}
+\Ent_\mu(h^2) \;\le\; \frac{2}{\alpha}\,\Dir(h).
+\end{equation}
+Given $D_1 = (\mu_1,\Dir_1)$ and $D_2 = (\mu_2,\Dir_2)$, the product Dirichlet form is $\Dir_{1\otimes 2}(h) := \E_{\mu_1}[\Dir_2(h(i,\cdot))] + \E_{\mu_2}[\Dir_1(h(\cdot,j))]$.
+
+\begin{theorem}[Exact Product-Space LSI Optimality and Volume-Independent $N$-Fold Composition]
+\label{thm:prod-lsi}
+Let $D_1, D_2$ be finite Dirichlet spaces on $m, n \ge 1$ states and $\alpha > 0$.
+\begin{enumerate}
+\item \emph{Exact characterization} (\leanid{product_lsi_lower}, \leanid{product_lsi_upper_left}, \leanid{product_lsi_upper_right}, \leanid{product_lsi_exact_iff}): $D_1 \otimes D_2$ satisfies $\mathrm{LSI}(\alpha)$ if and only if both $D_1$ and $D_2$ satisfy $\mathrm{LSI}(\alpha)$. Equivalently, the optimal product constant satisfies $\alpha_{\mathrm{LSI}}(D_1\otimes D_2) = \min(\alpha_{\mathrm{LSI}}(D_1), \alpha_{\mathrm{LSI}}(D_2))$ with zero degradation.
+\item \emph{Arbitrary $N$-fold product preservation} (\leanid{iterated_product_lsi_volume_independent}): if a single-site space $D$ satisfies $\mathrm{LSI}(\alpha)$, then the flattened $(N+1)$-fold product $D^{\otimes(N+1)}$ on $n^{N+1}$ states satisfies $\mathrm{LSI}(\alpha)$ with the exact same constant $\alpha$ for every $N \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Sufficiency follows immediately from \eqref{eq:tensor} applied to $f = h^2$:
+\[
+\Ent_{\mu_1\otimes\mu_2}(h^2) \;\le\; \frac{2}{\alpha_2}\E_{\mu_1}[\Dir_2(h)] + \frac{2}{\alpha_1}\E_{\mu_2}[\Dir_1(h)] \;\le\; \frac{2}{\min(\alpha_1,\alpha_2)}\,\Dir_{1\otimes 2}(h).
+\]
+Necessity follows by testing cylinder observables $h(i,j) = u(i)$ (for which $\Dir_2(u(i))=0$, collapsing $\Dir_{1\otimes 2}(h)=\Dir_1(u)$ and $\Ent_{1\otimes 2}(h^2)=\Ent_{\mu_1}(u^2)$) and $h(i,j) = v(j)$. Part (2) proceeds by structural induction on $N$ using the flattened bijection $(i,j)\mapsto i\cdot n + j$.
+\end{proof}
+
+\begin{theorem}[Zero-Calculus Finite-Space $\mathrm{LSI} \Rightarrow \mathrm{Poincar\acute{e}}$]
+\label{thm:lsi-poincare}
+Let $R$ be an Archimedean ordered field carrying \leanid{LogExpModel R}, and let $D = (\mu,\Dir)$ satisfy $\mathrm{LSI}(\alpha)$ and quadratic shift-scale invariance $\Dir(1 + \varepsilon g) = \varepsilon^2\Dir(g)$ (satisfied identically by every reversible finite Markov chain, \leanid{chainDirichlet_quad}). Then for every mean-zero observable $g$ with $|g_i| \le B$ ($B > 0$),
+\begin{equation}
+\label{eq:lsi-poincare}
+\alpha\,\Var_\mu(g) \;\le\; \Dir(g)
+\end{equation}
+(\leanid{lsi_implies_poincare}). In particular, $\alpha_{\mathrm{LSI}}(D) \le \lambda_{\mathrm{gap}}(D)$.
+\end{theorem}
+
+\begin{proof}
+For any $\varepsilon > 0$ with $\varepsilon B \le 1/4$, set $h_i = 1 + \varepsilon g_i > 0$, $Z = \E_\mu[h^2] = 1 + \varepsilon^2 V$ ($V = \Var_\mu(g) \le B^2$), and $u_i = h_i^2 / Z - 1 \in (-1, M]$ with $M = 2\varepsilon B + (\varepsilon B)^2$. Applying Theorem~\ref{thm:core-ineqs}(2) yields
+\[
+\Ent_\mu(h^2) \;=\; Z\,\E_\mu\bigl[(1+u)\log(1+u)-u\bigr] \;\ge\; \frac{Z}{2+M}\E_\mu[u^2] \;=\; \frac{\E_\mu\bigl[(2\varepsilon g + \varepsilon^2(g^2 - V))^2\bigr]}{(2+M)Z}.
+\]
+Expanding the numerator and using $|\E_\mu[g^3]| \le B V$ gives $\E_\mu[(2\varepsilon g + \varepsilon^2(g^2 - V))^2] \ge 4\varepsilon^2(1 - \varepsilon B)V$. Combining with $\mathrm{LSI}(\alpha)$, cancelling $2\varepsilon^2 > 0$, and bounding $Z(2+M) \le (1+\varepsilon B)(2+3\varepsilon B) \le 2 + 7\varepsilon B$ (valid for $\varepsilon B \le 1/4$) yields
+\[
+2(1 - \varepsilon B)(\alpha V) \;\le\; (2 + 7\varepsilon B)\Dir(g).
+\]
+If $\alpha V > \Dir(g)$, choosing $m \in \N$ via \leanid{ArchField} with $m + 1 > \frac{B(2\alpha V + 7\Dir(g) + 1)}{\alpha V - \Dir(g)} + 4B$ and setting $\varepsilon = 1/(m+1)$ forces $2(\alpha V - \Dir(g)) < \alpha V - \Dir(g)$, a contradiction.
+\end{proof}
+
+\section{Herbst Sub-Gaussian Concentration and Bobkov--Ledoux Recurrence}
+\label{sec:herbst}
+
+Let $C = (\mu, P)$ be a finite reversible Markov chain ($\mu_i P_{ij} = \mu_j P_{ji}$, $\sum_j P_{ij} = 1$, $P_{ij} \ge 0$) with Dirichlet form $\Dir_C(h) = \frac{1}{2}\sum_{i,j}\mu_i P_{ij}(h_i - h_j)^2$. An observable $f$ is \emph{edge-$L$-Lipschitz} if $|f_i - f_j| \le L$ whenever $P_{ij} > 0$. For $\lambda > 0$, set $Z(\lambda) := \E_\mu[e^{\lambda f}]$, $\psi(\lambda) := \log Z(\lambda)$, and tilted mean $m(\lambda) := \E_\mu[f e^{\lambda f}]/Z(\lambda)$.
+
+\begin{theorem}[Herbst Quotient Bounds and Exact Discrete vs.\ Continuum Convention Dictionary]
+\label{thm:herbst-diff}
+For every $\lambda > 0$:
+\begin{enumerate}
+\item \emph{Exact algebraic Herbst identity} (\leanid{entropy_exp_identity}): $\Ent_\mu(e^{\lambda f}) = Z(\lambda)\bigl(\lambda m(\lambda) - \psi(\lambda)\bigr)$.
+\item \emph{Discrete edge-Lipschitz exponential energy bound} (\leanid{discrete_dirichlet_exp_lipschitz_bound}): for every reversible chain $C$ and edge-$L$-Lipschitz $f$,
+\begin{equation}
+\label{eq:disc-exp-energy}
+\Dir_C\!\bigl(e^{\lambda f / 2}\bigr) \;\le\; \frac{\lambda^2 L^2}{8}\,Z(\lambda).
+\end{equation}
+\item \emph{Herbst differential quotient bounds} (\leanid{herbst_differential_bound_discrete}, \leanid{herbst_differential_bound_continuum}): under $\mathrm{LSI}(\alpha)$,
+\begin{align}
+\frac{\lambda m(\lambda) - \psi(\lambda)}{\lambda^2} &\;\le\; \frac{L^2}{4\alpha} &&\text{(discrete edge-$L$-Lipschitz chain)}, \label{eq:herbst-disc}\\
+\frac{\lambda m(\lambda) - \psi(\lambda)}{\lambda^2} &\;\le\; \frac{L^2}{2\alpha} &&\text{(continuum diffusion }\Dir(e^{\lambda f/2}) \le \tfrac{\lambda^2 L^2}{4}Z(\lambda)\text{)}. \label{eq:herbst-cont}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Identity (1) follows from $\mathrm{entTerm}(e^{\lambda f_i}) = \lambda f_i e^{\lambda f_i}$. For (2), applying Theorem~\ref{thm:core-ineqs}(1) with $a = \frac{\lambda}{2}f_i$ and $b = \frac{\lambda}{2}f_j$ on every edge with $P_{ij} > 0$ yields
+\[
+\bigl(e^{\lambda f_i/2} - e^{\lambda f_j/2}\bigr)^2 \;\le\; \frac{\lambda^2 (f_i - f_j)^2}{8}\bigl(e^{\lambda f_i} + e^{\lambda f_j}\bigr) \;\le\; \frac{\lambda^2 L^2}{8}\bigl(e^{\lambda f_i} + e^{\lambda f_j}\bigr).
+\]
+Multiplying by $\frac{1}{2}\mu_i P_{ij}$, summing over $i,j$, and applying $\sum_j P_{ij} = 1$ together with detailed balance $\mu_i P_{ij} = \mu_j P_{ji}$ gives $\Dir_C(e^{\lambda f/2}) \le \frac{1}{2}\cdot\frac{\lambda^2 L^2}{8}\cdot 2 Z(\lambda) = \frac{\lambda^2 L^2}{8}Z(\lambda)$. Substituting \eqref{eq:disc-exp-energy} into $\mathrm{LSI}(\alpha)$ ($\Ent_\mu(e^{\lambda f}) \le \frac{2}{\alpha}\Dir_C(e^{\lambda f/2})$) yields \eqref{eq:herbst-disc}; substituting the continuum carré-du-champ bound $\frac{\lambda^2 L^2}{4}Z(\lambda)$ gives \eqref{eq:herbst-cont}.
+\end{proof}
+
+\begin{remark}[Reconciling the Exact Factor of 2]
+\label{rem:factor2}
+In discrete reversible chains with edge step $|f_i - f_j| \le L$, the discrete carré du champ satisfies $\Gamma(f)(i) = \frac{1}{2}\sum_j P_{ij}(f_i - f_j)^2 \le L^2/2$, producing the constant $c_{\mathrm{disc}} = \frac{L^2}{4\alpha}$ and tail $\exp(-\alpha r^2 / L^2)$. In continuum diffusions with $|\nabla f| \le L$, $\Gamma(f) = |\nabla f|^2 \le L^2$, producing $c_{\mathrm{cont}} = \frac{L^2}{2\alpha}$ and tail $\exp(-\alpha r^2 / (2 L^2))$---which matches the standard Gaussian $\mathcal{N}(0,1)$ ($\alpha = 1$, $L = 1$, $\psi(\lambda) = \lambda^2/2$, tail $e^{-r^2/2}$) sharply. Both conventions are formalized verbatim and verified symbolically in SymPy Suite~3.
+\end{remark}
+
+\begin{theorem}[Herbst MGF Integration, Sharp Chernoff Sub-Gaussian Tails, and Bobkov--Ledoux Recurrence]
+\label{thm:herbst-chernoff}
+\leavevmode
+\begin{enumerate}
+\item \emph{Exact finite-grid telescoping} (\leanid{herbst_telescoping_mgf_bound}) and \emph{1D MVT Herbst integration} (\leanid{herbst_c1_mgf_bound_discrete}, \leanid{herbst_c1_mgf_bound_continuum}): on any ordered grid $0 < t_0 < \cdots < t_M = \lambda$ with secant slopes bounded by $K$, $\psi(\lambda) - \lambda\E_\mu[f] \le K\lambda^2$. Under the 1D MVT bridge for $t \mapsto \psi(t)/t$ (whose derivative $\frac{d}{dt}(\psi(t)/t) = \frac{t m(t) - \psi(t)}{t^2}$ is certified symbolically in SymPy Suite~3), $\mathrm{LSI}(\alpha)$ implies
+\begin{align*}
+\log \E_\mu\!\bigl[e^{\lambda(f - \E_\mu[f])}\bigr] &\;\le\; \frac{\lambda^2 L^2}{4\alpha} &&\text{(discrete)}, \\
+\log \E_\mu\!\bigl[e^{\lambda(f - \E_\mu[f])}\bigr] &\;\le\; \frac{\lambda^2 L^2}{2\alpha} &&\text{(continuum)}.
+\end{align*}
+\item \emph{Chernoff sub-Gaussian tails} (\leanid{markov_exp_tail}, \leanid{chernoff_subgaussian_tail_discrete}, \leanid{chernoff_subgaussian_tail_continuum}, \leanid{chernoff_two_sided_subgaussian}): optimizing $\lambda^* = 2\alpha r/L^2$ (discrete) and $\lambda^* = \alpha r/L^2$ (continuum) gives, for all $r > 0$,
+\begin{align*}
+\Prob_\mu(f - \E_\mu[f] \ge r) &\;\le\; \exp\!\left(-\frac{\alpha r^2}{L^2}\right) &&\text{(discrete)}, \\
+\Prob_\mu(f - \E_\mu[f] \ge r) &\;\le\; \exp\!\left(-\frac{\alpha r^2}{2L^2}\right) &&\text{(continuum)},
+\end{align*}
+with two-sided bound $\Prob_\mu(|f - \E_\mu[f]| \ge r) \le 2\exp(-\alpha r^2/L^2)$.
+\item \emph{Poincaré-only Bobkov--Ledoux $m$-step MGF recurrence} (\leanid{poincare_bobkov_ledoux_step}, \leanid{poincare_bobkov_ledoux_iterated}): if $C$ satisfies only a Poincaré inequality $\lambda_{\mathrm{gap}}\Var_\mu(h) \le \Dir_C(h)$ and $f$ is edge-$L$-Lipschitz, then for $\theta := \frac{\lambda^2 L^2}{8\lambda_{\mathrm{gap}}} < 1$ and every $m \ge 0$,
+\begin{equation}
+\label{eq:bl-iter}
+Z(\lambda) \;\le\; \frac{1}{1-\theta}\,Z(\lambda/2)^2, \qquad
+Z(\lambda) \;\le\; \left(\prod_{k=0}^{m-1}\Bigl(1 - \frac{\theta}{4^k}\Bigr)^{-2^k}\right) Z(\lambda/2^m)^{2^m}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The singularity at $\theta = 1$ ($\lambda_{\max} = \sqrt{8\lambda_{\mathrm{gap}}}/L$) restricts Poincaré-only MGF bounds to bounded $\lambda$, yielding at best exponential concentration $e^{-c r}$ \cite{BobkovLedoux1997}, in sharp contrast to Herbst's all-$\lambda$ quadratic bound. Section~\ref{sec:separation} proves that this separation is strictly unavoidable even on elementary finite chains.
+
+\section{Sharp Separation Between Uniform Poincaré Gap and LSI}
+\label{sec:separation}
+
+We exhibit two complementary finite-state families proving that a uniform Poincaré gap $\lambda_{\mathrm{gap}} > 0$ implies neither sub-Gaussian concentration nor a uniform LSI constant.
+
+\subsection{Geometric Birth--Death Chain: Uniform Gap, Exponential Tail, and \texorpdfstring{$O(1/N)$}{O(1/N)} LSI Collapse}
+
+For $0 < r < 1$, set $q := r^2 \in (0,1)$ and $N \ge 1$. On $\{0,1,\dots,N\}$, define the truncated geometric distribution $\mu_N(k) := \frac{1-q}{1-q^{N+1}} q^k$ and the reflecting nearest-neighbor transition kernel $P_N(k, k+1) = \frac{q}{1+q}$ ($k < N$), $P_N(k, k-1) = \frac{1}{1+q}$ ($k > 0$), $P_N(0,0) = \frac{1}{1+q}$, $P_N(N,N) = \frac{q}{1+q}$. This chain is strictly reversible (\leanid{geomChain}) with Dirichlet form $\Dir_N(h) = \frac{q}{1+q}\sum_{j=0}^{N-1}\mu_N(j)(h(j+1)-h(j))^2$ (\leanid{geom_dirichlet_formula}).
+
+\begin{theorem}[Uniform Poincaré Gap, Exact Exponential Tail, and $O(1/N)$ LSI Collapse]
+\label{thm:geom-quarter}
+For every $0 < r < 1$ ($q = r^2$) and every chain length $N \ge 1$:
+\begin{enumerate}
+\item \emph{Zero-square-root uniform Poincaré gap} (\leanid{geom_uniform_poincare_gap}): for every $h : \N \to R$,
+\begin{equation}
+\label{eq:geom-poincare}
+\frac{(1 - r)^2}{1 + r^2}\,\Var_{\mu_N}(h) \;\le\; \Dir_N(h).
+\end{equation}
+Concretely over pure $\Q$ at $r = 1/2$, $q = 1/4$ (\leanid{geom_quarter_rat_uniform_poincare}), $\lambda_{\mathrm{gap}}(\mu_N) \ge \frac{1}{5}$ uniformly for all $N \ge 1$.
+\item \emph{1-Lipschitz exponential tail} (\leanid{geom_coord_lipschitz}, \leanid{geom_coord_mean_bound}, \leanid{geom_exact_exponential_tail}): the coordinate $f(k) = k$ is edge-1-Lipschitz, satisfies $\E_{\mu_N}[f] \le \frac{q}{1-q}$ ($\le 1/3$ at $q=1/4$), and obeys $\Prob_{\mu_N}(f \ge k) \ge (1-q)q^k$ for all $N \ge k + 1$.
+\item \emph{Refutation of uniform sub-Gaussian concentration} (\leanid{geom_refutes_uniform_subgaussian}): at $q=1/4$, for every $c > 0$ there exist explicit $k, N$ with $N \ge 1$ such that $\Prob_{\mu_N}(f - \E_{\mu_N}[f] \ge k) > \exp(-c k^2)$.
+\item \emph{$O(1/N)$ LSI constant collapse} (\leanid{geom_lsi_constant_collapse}): at $q=1/4$ and every $N \ge 2$, testing the strictly positive endpoint spike $h(N) = 1$, $h(i<N) = 4^{-N}$ proves that every valid LSI constant $\alpha$ of $(\mu_N, P_N)$ satisfies
+\begin{equation}
+\label{eq:geom-lsi-collapse}
+\alpha \;\le\; \frac{8}{5 N \log 2} \;\xrightarrow{\;N \to \infty\;}\; 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Shift $g(k) = h(k) - h(0) = \sum_{j=0}^{k-1}\Delta_j$ ($\Delta_j = h(j+1)-h(j)$), so $\Var_{\mu_N}(h) \le \E_{\mu_N}[g^2]$. Applying exact weighted Cauchy--Schwarz (\leanid{weighted_cauchy_schwarz}) with $a_j = r^{-j}$ gives
+\[
+g(k)^2 \;\le\; \left(\sum_{j=0}^{k-1} r^{-j}\right)\left(\sum_{j=0}^{k-1} r^j \Delta_j^2\right) \;\le\; \frac{r^{1-k}}{1-r}\sum_{j=0}^{k-1} r^j \Delta_j^2.
+\]
+Multiplying by $\mu_N(k) = C_N r^{2k}$, summing over $k=1,\dots,N$, and interchanging the double sum (\leanid{fsum_swap}) yields
+\[
+\E_{\mu_N}[g^2] \;\le\; \frac{C_N r}{1-r}\sum_{j=0}^{N-1} r^j \Delta_j^2 \sum_{k=j+1}^{N} r^k \;\le\; \frac{r^2}{(1-r)^2}\sum_{j=0}^{N-1}\mu_N(j)\Delta_j^2 \;=\; \frac{1+r^2}{(1-r)^2}\Dir_N(h).
+\]
+(2)--(3) The tail bound follows from retaining the single term $i = k$ and using $1 - q^{N+1} \le 1$; choosing $k > (3+2\log 2)/c + 2$ and $N = k+2$ forces $-ck^2 < \log(\frac{3}{4}4^{-(k+1)})$.
+(4) For $h(N)=1, h(i<N) = \delta = 4^{-N}$ ($N\ge 2$, $\delta \le 1/16$), $\Dir_N(h) \le \frac{4}{5}\mu_N(N)$, while $Z = \mu_N(N) + (1-\mu_N(N))\delta^2 \le 2\mu_N(N) \le 2\delta$ gives $-Z\log Z \ge \frac{3}{2}N\log 2\,\mu_N(N)$ and $(1-\mu_N(N))\delta^2\log(\delta^2) \ge -\frac{1}{3}N\log 2\,\mu_N(N)$, so $\Ent_{\mu_N}(h^2) \ge (N\log 2)\mu_N(N)$, yielding \eqref{eq:geom-lsi-collapse}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_herbst_vs_geometric_tail.pdf}
+\caption{Sharp separation between uniform Poincaré gap and LSI on the $q=1/4$ geometric birth--death family (Theorem~\ref{thm:geom-quarter}). (a)~The exact exponential lower tail $\ge \frac{3}{4}4^{-k}$ of the 1-Lipschitz coordinate $f(k)=k$ overtakes both discrete and continuum Herbst sub-Gaussian curves at $\alpha = 1/5$. (b)~While $\lambda_{\mathrm{gap}}(\mu_N) \ge 1/5$ holds uniformly for all $N \ge 1$, the strictly positive endpoint spike forces $\alpha_{\mathrm{LSI}}(\mu_N) \le \frac{8}{5 N \ln 2} \to 0$.}
+\label{fig:geom-sep}
+\end{figure}
+
+\subsection{Asymmetric 2-Point Bernoulli: Exact Rational Attainment and Sharp Brackets}
+
+On $\{0,1\}$ with $\mu_p(0) = 1-p$, $\mu_p(1) = p$ ($p\in(0,1)$) and Glauber heat-bath kernel $P(i,j) = \mu_p(j)$, the Dirichlet form equals the variance identically: $\Dir_p(h) = \Var_{\mu_p}(h) = p(1-p)(h(1)-h(0))^2$ (\leanid{bernoulli_poincare_exact_one}), so $\lambda_{\mathrm{gap}}(p) = 1$ for every $p \in (0,1)$. By contrast, the optimal LSI constant (Diaconis and Saloff-Coste \cite{DiaconisSaloffCoste1996}) is $\alpha_{\mathrm{DSC}}(p) := \frac{2(1-2p)}{\log((1-p)/p)}$ ($p \in (0,1/2)$).
+
+\begin{theorem}[Purely Rational Attainment and Sharp Brackets for Asymmetric Bernoulli LSI]
+\label{thm:bernoulli}
+For every $p \in (0,1/2)$:
+\begin{enumerate}
+\item \emph{Exact rational witness} (\leanid{bernoulli_extremal_rational_witness}, \leanid{bernoulli_lsi_upper_bound}): the strictly positive rational observable $h(0) = p$, $h(1) = 1-p$ satisfies
+\[
+\Ent_{\mu_p}(h^2) \;=\; p(1-p)(1-2p)\log\frac{1-p}{p}, \qquad \Dir_p(h) \;=\; p(1-p)(1-2p)^2,
+\]
+so every valid LSI constant $\alpha$ of $\mathrm{Bernoulli}(p)$ obeys $\alpha \le \alpha_{\mathrm{DSC}}(p)$.
+\item \emph{Sharp two-sided rational bracket} (\leanid{bernoulli_dsc_sharp_rational_bracket}):
+\begin{equation}
+\label{eq:bernoulli-bracket}
+4p(1-p) \;\le\; \alpha_{\mathrm{DSC}}(p) \;\le\; 1 \;=\; \lambda_{\mathrm{gap}}(p).
+\end{equation}
+\item \emph{Dyadic $\Theta(1/m)$ collapse} (\leanid{bernoulli_dyadic_rational_bracket}): at $p_m = (2^m + 1)^{-1}$ ($m \ge 1$), $\log\frac{1-p_m}{p_m} = m\log 2$, yielding the explicit rational two-sided band
+\begin{equation}
+\label{eq:dyadic-band}
+\frac{288}{101 m}\cdot\frac{2^m - 1}{2^m + 1} \;\le\; \alpha_{\mathrm{DSC}}(p_m) \;\le\; \frac{119}{41 m}\cdot\frac{2^m - 1}{2^m + 1} \;\xrightarrow{\;m\to\infty\;}\; 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct expansion at $h(0)=p, h(1)=1-p$ gives $\E_{\mu_p}[h^2] = p(1-p)$ and cancels $p(1-p)(1-2p) > 0$. Setting $x = (1-p)/p > 1$ in \eqref{eq:hh-bounds} yields $2(1-2p) \le \log x \le \frac{1-2p}{2p(1-p)}$, which inverts directly to \eqref{eq:bernoulli-bracket}. Substituting Theorem~\ref{thm:core-ineqs}(3) into $\log((1-p_m)/p_m) = m\log 2$ produces \eqref{eq:dyadic-band}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_bernoulli_lsi_vs_poincare.pdf}
+\caption{Asymmetric 2-point Bernoulli LSI constant vs.\ constant Poincaré gap $\lambda_{\mathrm{gap}}(p) = 1$ (Theorem~\ref{thm:bernoulli}). (a)~The sharp rational floor $4p(1-p)$ and Poincaré ceiling $1$ both meet $\alpha_{\mathrm{DSC}}(p)$ at $p = 1/2$. (b)~At dyadic rarities $p_m = (2^m+1)^{-1}$, the Lean-certified rational band \eqref{eq:dyadic-band} traps $\alpha_{\mathrm{DSC}}(p_m)$ tightly within $\Theta(1/m)$ while $\lambda_{\mathrm{gap}}(p_m) \equiv 1$.}
+\label{fig:bernoulli}
+\end{figure}
+
+\section{Compact-Rotor Curvature Obstructions and Holley--Stroock Sharpness}
+\label{sec:rotor}
+
+\subsection{Global Bakry--\'Emery Breakdown on Periodic Wilson Rotors and \texorpdfstring{$\mathrm{SU}(N_c)$}{SU(Nc)} Links}
+
+On compact $\mathrm{U}(1) \cong S^1$ (and along every one-parameter geodesic subgroup $\theta \mapsto \exp(\theta H) \subset \mathrm{SU}(N_c)$), the Wilson plaquette potential is $V(\theta) = -\beta\cos\theta$, with second derivative $V''(\theta) = \beta\cos\theta$.
+
+\begin{theorem}[Periodic-Rotor and Discrete Clock Curvature Obstructions]
+\label{thm:clock}
+For every coupling $\beta > 0$:
+\begin{enumerate}
+\item On the entire open antipodal semicircle $\cos\theta < 0$ (Haar measure $1/2$), $V''(\theta) = \beta\cos\theta < 0$, refuting global Bakry--\'Emery convexity $\mathrm{Hess}\,V \ge \kappa$ for every $\kappa \ge 0$ (\leanid{wilson_rotor_concave_antipodal}).
+\item Over pure $\Q$, the discrete 4-clock ($c_4 \in \{1,0,-1,0\}$) and 6-clock ($c_6 \in \{1,\frac{1}{2},-\frac{1}{2},-1,-\frac{1}{2},\frac{1}{2}\}$) Wilson potentials have strictly negative antipodal second differences: $\Delta^2 V_4(\pi) = -2\beta < 0$ (\leanid{wilson_clock4_second_diff_neg}) and $\Delta^2 V_6(\pi) = -\beta < 0$ (\leanid{wilson_clock6_second_diff_neg}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact $\mathrm{SU}(N_c)$ Bakry--\'Emery Breakdown Threshold and Extensive Oscillation]
+\label{thm:suNc-be}
+\leavevmode
+\begin{enumerate}
+\item Combining the exact bi-invariant Einstein constant $\mathrm{Ric}_{\mathrm{SU}(N_c)} = \frac{N_c}{4} g$ under the Version~1 metric $\langle X,Y\rangle = -2\tr(XY)$ \cite{Besse1987} with $k$ incident plaquettes per link ($k = 2(d-1)$ on $\Z^d$), the combined Bakry--\'Emery curvature $\frac{N_c}{4} - k\beta$ becomes strictly negative whenever
+\begin{equation}
+\label{eq:suNc-thresh}
+\beta \;>\; \frac{N_c}{4k}
+\end{equation}
+(\leanid{wilson_suNc_bakry_emery_failure_threshold}). In $d = 4$ ($k = 6$), global Bakry--\'Emery positivity fails for every $\beta > 1/12$ in $\mathrm{SU}(2)$ and every $\beta > 1/8$ in $\mathrm{SU}(3)$, ruling out weak-coupling ($\beta \to \infty$) Bakry--\'Emery LSI arguments on compact gauge groups.
+\item For an $N$-plaquette Wilson action $S_\Lambda(c) = -\beta\sum_{p<N} c_p$ ($c_p \in [-1,1]$), $S_\Lambda \in [-\beta N, +\beta N]$ with exact linear-in-volume oscillation $\osc(S_\Lambda) = 2\beta N$ attained between $c \equiv +1$ and $c \equiv -1$ (\leanid{wilson_volume_oscillation_linear}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Variational Holley--Stroock Perturbation and Exponential Sharpness Witnesses}
+
+For a finite probability measure $\mu$ and bounded potential $m \le V_i \le M$ ($\osc V := M - m$), define the Gibbs-perturbed measure $\nu_i := \mu_i e^{-V_i} / Z_V$, $Z_V := \E_\mu[e^{-V}]$.
+
+\begin{theorem}[Variational Holley--Stroock LSI Bounds and Volume-Wide Collapse]
+\label{thm:hs-collapse}
+Let $D = (\mu,\Dir)$ satisfy $\mathrm{LSI}(\alpha)$ and $m \le V_i \le M$.
+\begin{enumerate}
+\item \emph{Entropy comparison} (\leanid{holley_stroock_entropy_comparison}): $\Ent_\nu(f) \le \frac{e^{-m}}{Z_V}\Ent_\mu(f)$ for all $f \ge 0$ with $\E_\mu[f] > 0$.
+\item \emph{Diffusion / local-gradient form} (\leanid{holley_stroock_lsi_diffusion}): if $\Dir_\nu(h) \ge \frac{e^{-M}}{Z_V}\Dir(h)$ (exact whenever $\Dir_\nu(h) = \E_\nu[\Gamma(h)]$), then $Z_V$ cancels identically and $\nu$ satisfies $\mathrm{LSI}(\alpha e^{-\osc V})$.
+\item \emph{Two-sided conductance form} (\leanid{holley_stroock_lsi_conductance}): if jump conductances also deform by $e^{-\osc V}$, i.e.\ $\Dir_\nu(h) \ge \frac{e^{-M}}{Z_V}e^{-\osc V}\Dir(h)$, then $\nu$ satisfies $\mathrm{LSI}(\alpha e^{-2\osc V})$.
+\item \emph{Naive volume-wide collapse} (\leanid{holley_stroock_volume_collapse}): for any $\alpha_0, \beta, \varepsilon > 0$, there exists finite $N$ with $\alpha_0 e^{-2\beta N} < \varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), set $c = \E_\mu[f] > 0$ in \eqref{eq:shift-var} for $\nu$ and apply the pointwise bound $\nu_i \le (e^{-m}/Z_V)\mu_i$ to the nonnegative Bregman integrand $\phi_c(f_i) \ge 0$:
+\[
+\Ent_\nu(f) \;\le\; \E_\nu[\phi_c(f)] \;\le\; \frac{e^{-m}}{Z_V}\,\E_\mu[\phi_c(f)] \;=\; \frac{e^{-m}}{Z_V}\,\Ent_\mu(f).
+\]
+Chaining with $\mathrm{LSI}(\alpha)$ and the Dirichlet comparison cancels $Z_V$ via $e^{-m}/e^{-M} = e^{\osc V}$.
+\end{proof}
+
+Finally, we prove that the exponential dependence $e^{-\Omega(\osc V)}$ in Holley--Stroock is \textbf{strictly unimprovable} on symmetric barrier models:
+
+\begin{theorem}[Exact Exponential Sharpness on Double-Well and Ferromagnetic $\Z_2$ Barrier Models]
+\label{thm:barrier-sharpness}
+\leavevmode
+\begin{enumerate}
+\item \emph{3-state symmetric double well} (\leanid{double_well_poincare_collapse}, \leanid{double_well_lsi_exponential_sharpness}, \leanid{double_well_extensive_barrier_collapse}): on $\{0,1,2\}$ (representing $\{-1,0,+1\}$) with potential $V(0)=V(2)=0$, $V(1)=B \ge 0$ ($\osc V = B$), stationary measure $\nu_B(0)=\nu_B(2)=(2+e^{-B})^{-1}$, $\nu_B(1)=e^{-B}(2+e^{-B})^{-1}$, and Metropolis kernel $P(0,1)=P(2,1)=\frac{1}{2}e^{-B}$, $P(1,0)=P(1,2)=\frac{1}{2}$, testing $g = (-1,0,1)$ yields $\Dir_{\nu_B}(g) = \frac{1}{2}e^{-B}\Var_{\nu_B}(g)$. By Theorem~\ref{thm:lsi-poincare}, every valid LSI constant satisfies
+\[
+\alpha_{\mathrm{LSI}}(\nu_B) \;\le\; \lambda_{\mathrm{gap}}(\nu_B) \;\le\; \frac{1}{2}e^{-B}.
+\]
+In particular, for an extensive barrier $B = c\beta N$ ($c,\beta > 0$), $\alpha_{\mathrm{LSI}}$ drops strictly below any fixed positive floor $\alpha_* > 0$ at finite $N$.
+\item \emph{4-state ferromagnetic $\Z_2$ two-spin Ising barrier} (\leanid{z2_two_spin_ising_barrier_collapse}): on $\{-1,+1\}^2$ with $H(\sigma_1,\sigma_2) = -\beta\sigma_1\sigma_2$ ($\osc H = 2\beta$, $\beta \ge 0$) and single-spin-flip Metropolis kernel, testing the magnetization $M = (+2,0,0,-2)$ yields $\Dir(M) = e^{-2\beta}\Var(M)$, hence every valid LSI constant satisfies
+\[
+\alpha_{\mathrm{LSI}} \;\le\; \lambda_{\mathrm{gap}} \;\le\; e^{-2\beta}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_rotor_curvature_and_double_well.pdf}
+\caption{Compact-rotor curvature failure and Holley--Stroock exponential sharpness (Theorems~\ref{thm:clock}--\ref{thm:barrier-sharpness}). (a)~The periodic Wilson potential $V(\theta) = -\beta\cos\theta$ has strictly negative curvature $V''(\theta) = \beta\cos\theta < 0$ across the entire antipodal semicircle $|\theta| > \pi/2$. (b)~The double-well ceiling $\frac{1}{2}e^{-B}$ and $\Z_2$ two-spin ceiling $e^{-2\beta}$ match the exponential decay of the Holley--Stroock lower bound.}
+\label{fig:rotor-hs}
+\end{figure}
+
+\section{Exact 1:1 Verification Ledger and Reproducibility}
+\label{sec:verification}
+
+Table~\ref{tab:ledger} maps every mathematical claim in Sections~\ref{sec:core}--\ref{sec:rotor} 1:1 to its Lean~4.36.0 declaration in \texttt{lean/AuditAxioms.lean} (72 audited theorems, \texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{admit}, 0~\texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}) and its independent zero-float Python/SymPy check in \texttt{src/verify\_zero\_float.py} (0 AST float violations, 5/5 suites, 7/7 \texttt{pytest -W error}).
+
+\begin{table}[t]
+\centering
+\caption{Exact 1:1 disclosure map separating Lean~4.36.0 mechanized theorems (72 audited declarations) from SymPy-only symbolic certifications and open 4D gauge-theory inputs.}
+\label{tab:ledger}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Module / Artifact} & \textbf{Count} & \textbf{Verified mathematical scope} \\
+\midrule
+\leanid{LogExpFieldCore.lean} & 16 Lean & Finite sums \& Fubini (\leanid{fsum_swap}); derived $\log$/$\exp$ laws from Hermite--Hadamard \eqref{eq:hh-bounds}; Herbst secant (\leanid{exp_sq_diff_le}); quadratic entropy floor (\leanid{phi_lower_bound}); $\frac{82}{119} \le \log 2 \le \frac{101}{144}$. \\
+\leanid{EntropyTensorizationLSI.lean} & 15 Lean & Gibbs $\KL \ge 0$, homogeneity, shift-variational bound, Donsker--Varadhan attainment, 2-factor chain rule \& tensorization, exact product LSI optimality $\min(\alpha_1,\alpha_2)$, $N$-fold volume-independent preservation, zero-calculus $\mathrm{LSI}\Rightarrow\mathrm{Poincar\acute{e}}$. \\
+\leanid{HerbstConcentration.lean} & 13 Lean & Algebraic Herbst identity, discrete edge-Lipschitz energy bound $\frac{\lambda^2 L^2}{8}Z(\lambda)$, discrete \& continuum Herbst quotient bounds, grid telescoping \& 1D-MVT integration, sharp 1- and 2-sided Chernoff tails, Bobkov--Ledoux 1- and $m$-step Poincaré recurrence. \\
+\leanid{PoincareVsLsiSeparation.lean} & 15 Lean & Weighted Cauchy--Schwarz, geometric chain uniform Poincaré gap $\frac{(1-r)^2}{1+r^2}$ ($\ge 1/5$ over $\Q$), exponential tail, refutation of uniform sub-Gaussian tails, $O(1/N)$ LSI collapse, exact rational Bernoulli DSC witness, $4p(1-p)\le\alpha_{\mathrm{DSC}}(p)\le 1$, dyadic $\Theta(1/m)$ band. \\
+\leanid{CompactRotorHolleyStroock.lean} & 13 Lean & Antipodal Wilson concavity, 4- and 6-clock $\Q$ second differences, $\mathrm{SU}(N_c)$ Bakry--\'Emery breakdown $\beta > N_c/(4k)$, linear oscillation $2\beta N$, variational Holley--Stroock $e^{-\osc V}$ and $e^{-2\osc V}$, volume collapse, double-well ($\frac{1}{2}e^{-B}$) and $\Z_2$ Ising ($e^{-2\beta}$) sharpness. \\
+\midrule
+SymPy Suites 1--5 (\texttt{verify\_zero\_float.py}) & 5 suites / 7 pytest & AST zero-float guard (0 violations); symbolic real-line derivative certification of \eqref{eq:hh-bounds} and the Herbst ODE $\frac{d}{d\lambda}(\psi/\lambda)$; v1 Ricci convention coherence ($-2\tr, -\tr, -N_c\tr$ for $N_c=2..5$); exact rational/symbolic mirror of all 5 Lean modules. \\
+Open 4D Yang--Mills inputs & Open & Continuum 4D $\mathrm{SU}(N_c)$ construction, \textup{(H-XSD)}, \textup{(H-DOB)}, volume-uniform lattice LSI, and mass gap (all retracted from Version~1 in Table~\ref{tab:retraction}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Deterministic Reproduction.}
+From the root of public MIT repository \nolinkurl{https://github.com/lluiseriksson/lsi-herbst-obstructions-v2} (tag \texttt{v1.0.0}, pinned to \texttt{leanprover/lean4:v4.36.0} with zero external Lean dependencies), execute:
+\begin{quote}\small
+\texttt{lake build}\\
+\texttt{lake env lean lean/AuditAxioms.lean}\\
+\texttt{python3 src/verify\_zero\_float.py}\\
+\texttt{pytest -v -W error tests/}
+\end{quote}
+The first two commands build all six targets with \texttt{-DwarningAsError=true} and emit exactly 72 audited declarations depending strictly on \texttt{[propext, Classical.choice, Quot.sound]}. The last two commands verify 0 AST float violations, pass all five exact rational/SymPy suites, pass 7/7 \texttt{pytest -W error} checks, and regenerate \texttt{data/verification\_summary.json}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

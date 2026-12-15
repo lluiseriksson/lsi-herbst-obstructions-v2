@@ -1,0 +1,11 @@
+.lake/
+__pycache__/
+.pytest_cache/
+audit_out.txt
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk

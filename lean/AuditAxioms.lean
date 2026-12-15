@@ -1,0 +1,96 @@
+import LogExpFieldCore
+import EntropyTensorizationLSI
+import HerbstConcentration
+import PoincareVsLsiSeparation
+import CompactRotorHolleyStroock
+
+/-!
+# AuditAxioms
+
+Complete axiom audit across all 72 audited headline theorems in `LsiHerbstObstructionsV2`.
+Every single theorem must depend strictly on standard Lean axioms
+(`propext`, `Classical.choice`, `Quot.sound`), with zero `sorryAx`,
+zero `Lean.ofReduceBool`, and zero `Lean.trustCompiler`.
+-/
+
+-- Module 1: LogExpFieldCore (16)
+#print axioms LsiHerbstObstructionsV2.fsum_add
+#print axioms LsiHerbstObstructionsV2.fsum_mul_left
+#print axioms LsiHerbstObstructionsV2.fsum_swap
+#print axioms LsiHerbstObstructionsV2.fsum_mono
+#print axioms LsiHerbstObstructionsV2.log_one
+#print axioms LsiHerbstObstructionsV2.log_inv
+#print axioms LsiHerbstObstructionsV2.log_div
+#print axioms LsiHerbstObstructionsV2.log_fpow
+#print axioms LsiHerbstObstructionsV2.log_strictMono
+#print axioms LsiHerbstObstructionsV2.log_le_sub_one
+#print axioms LsiHerbstObstructionsV2.exp_zero
+#print axioms LsiHerbstObstructionsV2.one_add_le_exp
+#print axioms LsiHerbstObstructionsV2.exp_sq_diff_le
+#print axioms LsiHerbstObstructionsV2.phi_lower_bound
+#print axioms LsiHerbstObstructionsV2.log_two_lower
+#print axioms LsiHerbstObstructionsV2.log_two_upper
+
+-- Module 2: EntropyTensorizationLSI (15)
+#print axioms LsiHerbstObstructionsV2.klDiv_nonneg
+#print axioms LsiHerbstObstructionsV2.entropy_homog
+#print axioms LsiHerbstObstructionsV2.entropy_shift_variational
+#print axioms LsiHerbstObstructionsV2.entropy_nonneg
+#print axioms LsiHerbstObstructionsV2.entropy_variational_lower
+#print axioms LsiHerbstObstructionsV2.entropy_variational_attained
+#print axioms LsiHerbstObstructionsV2.entropy_chain_rule_two
+#print axioms LsiHerbstObstructionsV2.entropy_marginal_subadditive
+#print axioms LsiHerbstObstructionsV2.entropy_tensorization_two
+#print axioms LsiHerbstObstructionsV2.product_lsi_lower
+#print axioms LsiHerbstObstructionsV2.product_lsi_upper_left
+#print axioms LsiHerbstObstructionsV2.product_lsi_upper_right
+#print axioms LsiHerbstObstructionsV2.product_lsi_exact_iff
+#print axioms LsiHerbstObstructionsV2.iterated_product_lsi_volume_independent
+#print axioms LsiHerbstObstructionsV2.lsi_implies_poincare
+
+-- Module 3: HerbstConcentration (13)
+#print axioms LsiHerbstObstructionsV2.entropy_exp_identity
+#print axioms LsiHerbstObstructionsV2.discrete_dirichlet_exp_lipschitz_bound
+#print axioms LsiHerbstObstructionsV2.herbst_differential_bound_discrete
+#print axioms LsiHerbstObstructionsV2.herbst_differential_bound_continuum
+#print axioms LsiHerbstObstructionsV2.herbst_telescoping_mgf_bound
+#print axioms LsiHerbstObstructionsV2.herbst_c1_mgf_bound_discrete
+#print axioms LsiHerbstObstructionsV2.herbst_c1_mgf_bound_continuum
+#print axioms LsiHerbstObstructionsV2.markov_exp_tail
+#print axioms LsiHerbstObstructionsV2.chernoff_subgaussian_tail_discrete
+#print axioms LsiHerbstObstructionsV2.chernoff_subgaussian_tail_continuum
+#print axioms LsiHerbstObstructionsV2.chernoff_two_sided_subgaussian
+#print axioms LsiHerbstObstructionsV2.poincare_bobkov_ledoux_step
+#print axioms LsiHerbstObstructionsV2.poincare_bobkov_ledoux_iterated
+
+-- Module 4: PoincareVsLsiSeparation (15)
+#print axioms LsiHerbstObstructionsV2.weighted_cauchy_schwarz
+#print axioms LsiHerbstObstructionsV2.geom_sum_closed_form
+#print axioms LsiHerbstObstructionsV2.geom_dirichlet_formula
+#print axioms LsiHerbstObstructionsV2.geom_uniform_poincare_gap
+#print axioms LsiHerbstObstructionsV2.geom_quarter_rat_uniform_poincare
+#print axioms LsiHerbstObstructionsV2.geom_coord_lipschitz
+#print axioms LsiHerbstObstructionsV2.geom_coord_mean_bound
+#print axioms LsiHerbstObstructionsV2.geom_exact_exponential_tail
+#print axioms LsiHerbstObstructionsV2.geom_refutes_uniform_subgaussian
+#print axioms LsiHerbstObstructionsV2.geom_lsi_constant_collapse
+#print axioms LsiHerbstObstructionsV2.bernoulli_poincare_exact_one
+#print axioms LsiHerbstObstructionsV2.bernoulli_extremal_rational_witness
+#print axioms LsiHerbstObstructionsV2.bernoulli_lsi_upper_bound
+#print axioms LsiHerbstObstructionsV2.bernoulli_dsc_sharp_rational_bracket
+#print axioms LsiHerbstObstructionsV2.bernoulli_dyadic_rational_bracket
+
+-- Module 5: CompactRotorHolleyStroock (13)
+#print axioms LsiHerbstObstructionsV2.wilson_rotor_concave_antipodal
+#print axioms LsiHerbstObstructionsV2.wilson_clock4_second_diff_neg
+#print axioms LsiHerbstObstructionsV2.wilson_clock6_second_diff_neg
+#print axioms LsiHerbstObstructionsV2.wilson_suNc_bakry_emery_failure_threshold
+#print axioms LsiHerbstObstructionsV2.wilson_volume_oscillation_linear
+#print axioms LsiHerbstObstructionsV2.holley_stroock_entropy_comparison
+#print axioms LsiHerbstObstructionsV2.holley_stroock_lsi_diffusion
+#print axioms LsiHerbstObstructionsV2.holley_stroock_lsi_conductance
+#print axioms LsiHerbstObstructionsV2.holley_stroock_volume_collapse
+#print axioms LsiHerbstObstructionsV2.double_well_poincare_collapse
+#print axioms LsiHerbstObstructionsV2.double_well_lsi_exponential_sharpness
+#print axioms LsiHerbstObstructionsV2.z2_two_spin_ising_barrier_collapse
+#print axioms LsiHerbstObstructionsV2.double_well_extensive_barrier_collapse

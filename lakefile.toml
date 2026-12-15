@@ -1,0 +1,40 @@
+name = "lsi-herbst-obstructions-v2"
+version = "2.0.0"
+defaultTargets = [
+  "LogExpFieldCore",
+  "EntropyTensorizationLSI",
+  "HerbstConcentration",
+  "PoincareVsLsiSeparation",
+  "CompactRotorHolleyStroock",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "LogExpFieldCore"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "EntropyTensorizationLSI"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "HerbstConcentration"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PoincareVsLsiSeparation"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "CompactRotorHolleyStroock"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

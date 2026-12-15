@@ -1,0 +1,80 @@
+{
+  "ast_zero_float_audit": {
+    "files_audited": [
+      "verify_zero_float.py",
+      "test_lsi_herbst_obstructions.py"
+    ],
+    "status": "PASS",
+    "violations": 0
+  },
+  "record_id": "ARR-2026-3TG8KQ8WTF9M4SP7",
+  "suite1_logexp_real_model": {
+    "hh_hi_deriv": "(x - 1)**2/(2*x**2)",
+    "hh_lo_deriv": "(x - 1)**2/(x*(x + 1)**2)",
+    "ln2_lower": "82/119",
+    "ln2_upper": "101/144",
+    "status": "PASS"
+  },
+  "suite2_entropy_tensorization": {
+    "chain_rule_residual": "0",
+    "homogeneity_residual": "0",
+    "product_grid_shape": "2x3",
+    "status": "PASS",
+    "tensorization_bregman_identity_residual": "0"
+  },
+  "suite3_herbst_and_bobkov_ledoux": {
+    "bobkov_ledoux_identity_residual": "0",
+    "continuum_chernoff_exponent": "-alpha*r**2/(2*Lip**2)",
+    "discrete_chernoff_exponent": "-alpha*r**2/Lip**2",
+    "herbst_ode_identity_residual": "0",
+    "status": "PASS"
+  },
+  "suite4_poincare_vs_lsi_and_bernoulli": {
+    "bernoulli_dsc_witness_residual": "0",
+    "bernoulli_dyadic_checked_m": "1..10",
+    "geom_checked_N": [
+      2,
+      3,
+      5,
+      10,
+      20
+    ],
+    "geom_samples": {
+      "10": {
+        "mean_le_one_third": "466030/1398101",
+        "tail_at_N_minus_1": "5/1398101"
+      },
+      "2": {
+        "mean_le_one_third": "2/7",
+        "tail_at_N_minus_1": "5/21"
+      },
+      "20": {
+        "mean_le_one_third": "23270087360/69810262081",
+        "tail_at_N_minus_1": "5/1466015503701"
+      },
+      "3": {
+        "mean_le_one_third": "27/85",
+        "tail_at_N_minus_1": "1/17"
+      },
+      "5": {
+        "mean_le_one_third": "151/455",
+        "tail_at_N_minus_1": "1/273"
+      }
+    },
+    "geom_uniform_poincare_floor": "1/5",
+    "status": "PASS"
+  },
+  "suite5_compact_rotor_and_holley_stroock": {
+    "double_well_rayleigh_quotient": "exp(-B)/2",
+    "status": "PASS",
+    "su_d4_bakry_emery_thresholds": {
+      "SU(2)_d4": "1/12",
+      "SU(3)_d4": "1/8",
+      "SU(4)_d4": "1/6",
+      "SU(5)_d4": "5/24"
+    },
+    "wilson_antipodal_second_deriv": "-beta",
+    "z2_two_spin_ising_rayleigh_quotient": "exp(-2*beta)"
+  },
+  "version": "v2"
+}
